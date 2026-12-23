@@ -3,13 +3,13 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    external: true # I created network already using docker
-    
-# services:
-#   mongodb:
-#     image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
-#     build: ./mongodb # Docker file exists in this root folder ./mongodb
-#     container_name: mongodb
+    external: true # I created network already using docker CLI
+
+services:
+  mongodb:
+    image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
+    build: ./mongodb # Docker file exists in this root folder ./mongodb
+    container_name: mongodb
 #   catalogue:
 #     image: charan466/catalogue:v1
 #     container_name: catalogue
