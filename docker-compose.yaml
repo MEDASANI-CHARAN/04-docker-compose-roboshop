@@ -69,7 +69,7 @@ services:
       USER_HOST: user
       USER_PORT: "8080"
       AMQP_HOST: rabbitmq
-      AMQP_PORT: "8080"
+      AMQP_PORT: "5672"
       AMQP_USER: roboshop
       AMQP_PASS: roboshop123
     depends_on:
