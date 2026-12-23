@@ -34,12 +34,17 @@ services:
     build: ./cart
     image: charan466/cart:v2
     container_name: cart
+    # environment:
+    #   REDIS_HOST: "redis" 
+    #   CATALOGUE_HOST: "catalogue" 
+    #   CATALOGUE_PORT: "8080"
     depends_on:
       - catalogue
       - redis
-#   mysql:
-#     image: charan466/mysql:v1
-#     container_name: mysql
+  mysql:
+    build: ./mysql
+    image: charan466/mysql:v2
+    container_name: mysql
 #   shipping:
 #     image: charan466/shipping:v1
 #     container_name: shipping

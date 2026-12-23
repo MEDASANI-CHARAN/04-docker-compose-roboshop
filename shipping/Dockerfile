@@ -1,5 +1,6 @@
-FROM maven
-WORKDIR /opt/server
+FROM maven:3.10-eclipse-temurin-25
+EXPOSE 8080
+WORKDIR /app
 COPY pom.xml .
 COPY src /opt/server/src
 RUN mvn clean package 
@@ -11,7 +12,7 @@ CMD ["java", "-jar", "shipping.jar"]
 
 
 ## Testing the whether files and folders copy properly or not ##
-# FROM almalinuc:9
+# FROM almalinux:9
 # WORKDIR /opt/server
 # COPY pom.xml .
 # COPY src /opt/server/src
