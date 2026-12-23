@@ -60,6 +60,7 @@ services:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
   payment:
+    build: ./payment
     image: charan466/payment:v3
     container_name: payment
     environment:
