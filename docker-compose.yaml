@@ -3,7 +3,7 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    external: true # I created network already using docker CLI
+    external: false # I created network already using docker CLI
 
 services:
   mongodb:
