@@ -43,7 +43,7 @@ services:
       - redis
   mysql:
     build: ./mysql
-    image: charan466/mysql:v2
+    image: charan466/mysql:v3
     container_name: mysql
 #   shipping:
 #     image: charan466/shipping:v1
