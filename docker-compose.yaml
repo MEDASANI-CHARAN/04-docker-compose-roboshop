@@ -54,13 +54,13 @@ services:
       - cart
   rabbitmq:
     build: ./rabbitmq
-    image: charan466/rabbitmq:v1 # image: rabbitmq:3 => we can pull the image directly from docker hub
+    image: charan466/rabbitmq:v3 # image: rabbitmq:3 => we can pull the image directly from docker hub
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
   payment:
-    image: charan466/payment:v1
+    image: charan466/payment:v3
     container_name: payment
     environment:
       CART_HOST: cart
