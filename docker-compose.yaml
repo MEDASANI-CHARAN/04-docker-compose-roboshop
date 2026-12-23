@@ -32,7 +32,7 @@ services:
       - mongodb
   cart:
     build: ./cart
-    image: charan466/cart:v1
+    image: charan466/cart:v2
     container_name: cart
     depends_on:
       - catalogue
