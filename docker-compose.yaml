@@ -46,6 +46,7 @@ services:
     image: charan466/mysql:v3
     container_name: mysql
   shipping:
+    build: ./shipping
     image: charan466/shipping:v3
     container_name: shipping
     depends_on:
