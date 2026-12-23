@@ -45,12 +45,12 @@ services:
     build: ./mysql
     image: charan466/mysql:v3
     container_name: mysql
-#   shipping:
-#     image: charan466/shipping:v1
-#     container_name: shipping
-#     depends_on:
-#       - mysql
-#       - cart
+  shipping:
+    image: charan466/shipping:v1
+    container_name: shipping
+    depends_on:
+      - mysql
+      - cart
 #   rabbitmq:
 #     image: charan466/rabbitmq:v1 # image: rabbitmq:3 => we can pull the image directly from docker hub
 #     container_name: rabbitmq
