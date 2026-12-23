@@ -30,12 +30,13 @@ services:
     depends_on:
       - redis
       - mongodb
-#   cart:
-#     image: charan466/cart:v1
-#     container_name: cart
-#     depends_on:
-#       - catalogue
-#       - redis
+  cart:
+    build: ./cart
+    image: charan466/cart:v1
+    container_name: cart
+    depends_on:
+      - catalogue
+      - redis
 #   mysql:
 #     image: charan466/mysql:v1
 #     container_name: mysql
