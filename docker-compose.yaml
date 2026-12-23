@@ -7,14 +7,15 @@ networks:
 
 services:
   mongodb:
-    image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
     build: ./mongodb # Docker file exists in this root folder ./mongodb
-    container_name: mongodb
-#   catalogue:
-#     image: charan466/catalogue:v1
-#     container_name: catalogue
-#     depends_on:
-#       - mongodb
+    image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
+    container_name: mongodb # --name mongodb
+  catalogue:
+    build: ./catalogue # Docker file exists in this root folder ./catalogue
+    image: charan466/catalogue:v2
+    container_name: catalogue
+    depends_on:
+      - mongodb
 #   redis:
 #     image: charan466/redis:v1
 #     container_name: redis
