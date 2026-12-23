@@ -24,6 +24,7 @@ services:
     image: redis:7.4.12
     container_name: redis
   user:
+    build: ./user
     image: charan466/user:v2
     container_name: user
     depends_on:
