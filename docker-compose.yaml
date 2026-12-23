@@ -78,7 +78,7 @@ services:
       - user
   frontend:
     build: ./frontend
-    image: charan466/frontend:v7
+    image: charan466/frontend:v8
     container_name: frontend
     ports:
       - "80:80"
