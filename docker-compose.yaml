@@ -3,19 +3,21 @@ networks:
   default:
     driver: bridge
     name: roboshop
-    external: false # I created network already using docker CLI
+    external: false
+# external: true  - Uses an existing network created outside Docker Compose.
+# external: false - Docker Compose creates and manages the network.
 
 services:
   mongodb:
     build: ./mongodb # Docker file exists in this root folder ./mongodb
     image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
     container_name: mongodb # --name mongodb
-  # catalogue:
-  #   build: ./catalogue # Docker file exists in this root folder ./catalogue
-  #   image: charan466/catalogue:v2
-  #   container_name: catalogue
-  #   depends_on:
-  #     - mongodb
+  catalogue:
+    build: ./catalogue # Docker file exists in this root folder ./catalogue
+    image: charan466/catalogue:v2
+    container_name: catalogue
+    depends_on:
+      - mongodb
 #   redis:
 #     image: charan466/redis:v1
 #     container_name: redis
