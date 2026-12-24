@@ -93,6 +93,13 @@ services:
       - cart
       - shipping
       - payment
+  debug:
+    build: ./debug
+    image: charan466/debug:5.0.0
+    container_name: debug
+
+
+
 
 
 #### ---------------------- ####
