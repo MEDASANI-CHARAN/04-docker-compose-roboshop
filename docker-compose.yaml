@@ -1,67 +1,86 @@
-## It will create docker network
-networks:
-  default:
-    driver: bridge
-    name: roboshop
-    external: false
-# external: true  - Uses an existing network created outside Docker Compose.
-# external: false - Docker Compose creates and manages the network.
+#### --------------------------------- ####
+####    isolate using networks         ####
+#### --------------------------------  ####
+
 
 services:
   mongodb:
-    build: ./mongodb # Docker file exists in this root folder ./mongodb
-    image: charan466/mongodb:v2 # docker build -t charan466/mongodb:v2 .
-    container_name: mongodb # --name mongodb
+    build: ./mongodb
+    image: charan466/mongodb:5.0.0
+    container_name: mongodb
+    networks:
+      - mongo-network
+
   catalogue:
     build: ./catalogue
-    image: charan466/catalogue:v2
+    image: charan466/catalogue:5.0.0
     container_name: catalogue
     depends_on:
       - mongodb
+    networks:
+      - frontend-network
+      - mongo-network
+
   redis:
-    # build: ./redis
-    # image: charan466/redis:v2
     image: redis:7.4.12
     container_name: redis
+    networks:
+      - redis-network
+
   user:
     build: ./user
-    image: charan466/user:v2
+    image: charan466/user:5.0.0
     container_name: user
     depends_on:
       - redis
       - mongodb
+    networks:
+      - frontend-network
+      - mongo-network
+      - redis-network
+
   cart:
     build: ./cart
-    image: charan466/cart:v2
+    image: charan466/cart:5.0.0
     container_name: cart
-    # environment:
-    #   REDIS_HOST: "redis" 
-    #   CATALOGUE_HOST: "catalogue" 
-    #   CATALOGUE_PORT: "8080"
     depends_on:
       - catalogue
       - redis
+    networks:
+      - frontend-network
+      - redis-network
+
   mysql:
     build: ./mysql
-    image: charan466/mysql:v3
+    image: charan466/mysql:5.0.0
     container_name: mysql
+    networks:
+      - mysql-network
+
   shipping:
     build: ./shipping
-    image: charan466/shipping:v3
+    image: charan466/shipping:5.0.0
     container_name: shipping
     depends_on:
       - mysql
       - cart
+    networks:
+      - frontend-network
+      - mysql-network
+
   rabbitmq:
     build: ./rabbitmq
-    image: charan466/rabbitmq:v3 # image: rabbitmq:3 => we can pull the image directly from docker hub
+    image: charan466/rabbitmq:5.0.0
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+    networks:
+      - rabbitmq-network
+
   payment:
     build: ./payment
-    image: charan466/payment:v3
+    image: charan466/payment:5.0.0
     container_name: payment
     environment:
       CART_HOST: cart
@@ -74,11 +93,15 @@ services:
       AMQP_PASS: roboshop123
     depends_on:
       - rabbitmq
-      - cart  
+      - cart
       - user
+    networks:
+      - frontend-network
+      - rabbitmq-network
+
   frontend:
     build: ./frontend
-    image: charan466/frontend:v8
+    image: charan466/frontend:5.0.0
     container_name: frontend
     ports:
       - "80:80"
@@ -88,7 +111,136 @@ services:
       - cart
       - shipping
       - payment
+    networks:
+      - frontend-network
 
+networks:
+  frontend-network:
+    driver: bridge
+    name: roboshop-frontend
+
+  mongo-network:
+    driver: bridge
+    name: roboshop-mongo
+    internal: true
+
+  redis-network:
+    driver: bridge
+    name: roboshop-redis
+    internal: true
+
+  mysql-network:
+    driver: bridge
+    name: roboshop-mysql
+    internal: true
+
+  rabbitmq-network:
+    driver: bridge
+    name: roboshop-rabbitmq
+    internal: true
+
+
+
+#### --------------------------------- ####
+####    build and create container     ####
+#### --------------------------------  ####
+
+
+# ## It will create docker network
+# networks:
+#   default:
+#     driver: bridge
+#     name: roboshop
+#     external: false
+# # external: true  - Uses an existing network created outside Docker Compose.
+# # external: false - Docker Compose creates and manages the network.
+
+# services:
+#   mongodb:
+#     build: ./mongodb # Docker file exists in this root folder ./mongodb
+#     image: charan466/mongodb:5.0.0 # docker build -t charan466/mongodb:5.0.0 .
+#     container_name: mongodb # --name mongodb
+#   catalogue:
+#     build: ./catalogue
+#     image: charan466/catalogue:5.0.0
+#     container_name: catalogue
+#     depends_on:
+#       - mongodb
+#   redis:
+#     # build: ./redis
+#     # image: charan466/redis:5.0.0
+#     image: redis:7.4.12
+#     container_name: redis
+#   user:
+#     build: ./user
+#     image: charan466/user:5.0.0
+#     container_name: user
+#     depends_on:
+#       - redis
+#       - mongodb
+#   cart:
+#     build: ./cart
+#     image: charan466/cart:5.0.0
+#     container_name: cart
+#     # environment:
+#     #   REDIS_HOST: "redis" 
+#     #   CATALOGUE_HOST: "catalogue" 
+#     #   CATALOGUE_PORT: "8080"
+#     depends_on:
+#       - catalogue
+#       - redis
+#   mysql:
+#     build: ./mysql
+#     image: charan466/mysql:5.0.0
+#     container_name: mysql
+#   shipping:
+#     build: ./shipping
+#     image: charan466/shipping:5.0.0
+#     container_name: shipping
+#     depends_on:
+#       - mysql
+#       - cart
+#   rabbitmq:
+#     build: ./rabbitmq
+#     image: charan466/rabbitmq:5.0.0 # image: rabbitmq:3 => we can pull the image directly from docker hub
+#     container_name: rabbitmq
+#     environment:
+#       RABBITMQ_DEFAULT_USER: roboshop
+#       RABBITMQ_DEFAULT_PASS: roboshop123
+#   payment:
+#     build: ./payment
+#     image: charan466/payment:5.0.0
+#     container_name: payment
+#     environment:
+#       CART_HOST: cart
+#       CART_PORT: "8080"
+#       USER_HOST: user
+#       USER_PORT: "8080"
+#       AMQP_HOST: rabbitmq
+#       AMQP_PORT: "5672"
+#       AMQP_USER: roboshop
+#       AMQP_PASS: roboshop123
+#     depends_on:
+#       - rabbitmq
+#       - cart  
+#       - user
+#   frontend:
+#     build: ./frontend
+#     image: charan466/frontend:5.0.0
+#     container_name: frontend
+#     ports:
+#       - "80:80"
+#     depends_on:
+#       - catalogue
+#       - user
+#       - cart
+#       - shipping
+#       - payment
+
+
+#### ---------------------- ####
+####  old code              ####
+#### ---------------------- ####
 
 # networks:
 #   default:
